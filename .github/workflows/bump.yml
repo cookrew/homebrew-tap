@@ -1,0 +1,45 @@
+name: Bump the cask to the latest Cookrew
+
+# The app's release publishes to cookrew/cookrew-app; this follows it, with only
+# this repository's own token (no secret shared between the two).
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Follow the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag=$(gh api repos/cookrew/cookrew-app/releases/latest -q .tag_name)
+          version=${tag#v}
+          echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::odd tag $tag"; exit 1; }
+          current=$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/cookrew.rb)
+          if [ "$version" = "$current" ]; then echo "already $version"; exit 0; fi
+          base="https://github.com/cookrew/cookrew-app/releases/download/$tag"
+          arm=$(curl -fsSL "$base/Cookrew-$version-arm64-mac.zip" | sha256sum | cut -d' ' -f1)
+          intel=$(curl -fsSL "$base/Cookrew-$version-mac.zip" | sha256sum | cut -d' ' -f1)
+          sed -i \
+            -e "s/^  version \".*\"$/  version \"$version\"/" \
+            -e "s/^  sha256 arm:   \"[0-9a-f]*\",$/  sha256 arm:   \"$arm\",/" \
+            -e "s/^         intel: \"[0-9a-f]*\"$/         intel: \"$intel\"/" \
+            Casks/cookrew.rb
+          grep -q "\"$arm\"" Casks/cookrew.rb && grep -q "\"$intel\"" Casks/cookrew.rb || { echo "::error::the cask did not take the new checksums"; exit 1; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "cookrew $version"
+          git push
