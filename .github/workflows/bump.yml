@@ -38,7 +38,9 @@ jobs:
             -e "s/^  sha256 arm:   \"[0-9a-f]*\",$/  sha256 arm:   \"$arm\",/" \
             -e "s/^         intel: \"[0-9a-f]*\"$/         intel: \"$intel\"/" \
             Casks/cookrew.rb
-          grep -q "\"$arm\"" Casks/cookrew.rb && grep -q "\"$intel\"" Casks/cookrew.rb || { echo "::error::the cask did not take the new checksums"; exit 1; }
+          if ! grep -q "\"$arm\"" Casks/cookrew.rb || ! grep -q "\"$intel\"" Casks/cookrew.rb; then
+            echo "::error::the cask did not take the new checksums"; exit 1
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -am "cookrew $version"

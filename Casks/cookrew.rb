@@ -1,5 +1,5 @@
 cask "cookrew" do
-  arch arm: "-arm64", intel: ""
+  arch arm: "-arm64"
 
   version "0.8.34"
   sha256 arm:   "d8cbf353922ac6556ef249f4497b4f9b01253563303c7d1125c1bf10dac1386a",
@@ -18,12 +18,14 @@ cask "cookrew" do
 
   # The app updates itself; brew upgrade leaves it alone unless --greedy.
   auto_updates true
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Cookrew.app"
 
-  # Cookrew has no Developer ID yet, so Gatekeeper would stop a quarantined copy
-  # ("Apple could not verify..."). The zip's checksum above is what is trusted.
+  # Cookrew has no Developer ID yet, and brew quarantines what it downloads, so
+  # Gatekeeper would stop the app ("Apple could not verify..."). The zip's checksum
+  # above is what is trusted. postflight, not postflight_steps: the steps DSL runs
+  # no command (Homebrew 7), and this is the one way to lift the flag.
   postflight do
     system_command "/usr/bin/xattr",
                    args: ["-dr", "com.apple.quarantine", "#{appdir}/Cookrew.app"]
