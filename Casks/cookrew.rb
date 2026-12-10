@@ -1,12 +1,11 @@
 cask "cookrew" do
   arch arm: "-arm64"
 
-  version "0.8.37"
-  sha256 arm:   "831fde5d21fce3d1852a01a059f8394da3dd563345392f59e3b34c848b831787",
-         intel: "5edd2e8a764052a29a2be0f807d4fd71ae43765feb89953edff5a664c53a6aa4"
+  version "0.8.52"
+  sha256 arm:   "ca24b48c9dc189830711c2b45742ce112b8b11cba0e461ccfa46603cfbab03a0",
+         intel: "bc8c600a8436989ded3d4d4b4c00fefcbd4c45b1ec89c450f2454bfa03c281a8"
 
-  url "https://github.com/cookrew/cookrew-app/releases/download/v#{version}/Cookrew-#{version}#{arch}-mac.zip",
-      verified: "github.com/cookrew/cookrew-app/"
+  url "https://github.com/cookrew/cookrew-app/releases/download/v#{version}/Cookrew-#{version}#{arch}-mac.zip"
   name "Cookrew"
   desc "Canvas where a crew of coding agents works across devices"
   homepage "https://cookrew.dev/"
