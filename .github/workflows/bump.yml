@@ -1,8 +1,10 @@
 name: Bump the cask to the latest Cookrew
 
 # The app's release publishes to cookrew/cookrew-app; this follows it, with only
-# this repository's own token (no secret shared between the two). Every 15 minutes,
-# and by hand (gh workflow run bump.yml) when a release should land at once.
+# this repository's own token (no secret shared between the two). It runs when a
+# release dispatches it (the release's last step), and every 15 minutes as a
+# fallback; scheduled runs fire hours late here, which is how the cask sat at
+# 0.8.37 through 0.8.52. Running it by hand works too: gh workflow run bump.yml.
 on:
   schedule:
     - cron: '*/15 * * * *'
