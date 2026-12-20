@@ -1,9 +1,9 @@
 cask "cookrew" do
   arch arm: "-arm64"
 
-  version "0.8.204"
-  sha256 arm:   "4702233c1f41b8ae478c8519ddc334d4f6f88c1ad2ecfc3c3f53af0bc627dfde",
-         intel: "6e3524c95d4dccaceeda6a70710d436743c886e5282d0f7b455f62b79661ebbc"
+  version "0.8.205"
+  sha256 arm:   "2760e991ea37aa6321eedb9659157b8fa162b035e3ee74e8675db880a4b17231",
+         intel: "2eff6b3a6fad6c798cf8101423be0261db9767dd23e8892b88e2a46d189e5221"
 
   url "https://github.com/cookrew/cookrew-app/releases/download/v#{version}/Cookrew-#{version}#{arch}-mac.zip"
   name "Cookrew"
